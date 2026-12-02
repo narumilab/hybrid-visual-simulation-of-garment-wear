@@ -12,6 +12,7 @@ DOI: [10.1145/3828611.3845642](https://doi.org/10.1145/3828611.3845642)
 
 🔗 **Live page:** https://narumilab.github.io/hybrid-visual-simulation-of-garment-wear/
 💻 **Code & dataset:** https://github.com/kaito0307/hybrid-visual-simulation-of-garment-wear
+🎬 **Video:** [YouTube](https://youtu.be/UAYt9F0bQsI) · [Download MP4 (187 MB)](https://github.com/narumilab/hybrid-visual-simulation-of-garment-wear/releases/download/v1.0/HybridVisualSimulationofGarmentWear_SCF2026.mp4)
 
 ---
 
@@ -29,7 +30,7 @@ This repository is a static site served directly by GitHub Pages.
 running Jekyll over it.
 
 **Editing `style.css`?** Bump the version in `index.html`
-(`style.css?v=2` → `style.css?v=3`). GitHub Pages lets browsers cache files for
+(e.g. `style.css?v=3` → `style.css?v=4`). GitHub Pages lets browsers cache files for
 about 10 minutes, so without the bump returning visitors may keep seeing the old styles.
 
 ## Structure
@@ -39,10 +40,11 @@ about 10 minutes, so without the bump returning visitors may keep seeing the old
 ├── index.html        # the project page
 ├── style.css         # styles (light, responsive)
 ├── images/           # figures exported from the paper
+│                     #   (page uses fig01, fig10, fig11; the rest are kept for reuse)
 │   ├── fig01_teaser.jpg
 │   ├── fig02_overview.jpg
 │   ├── fig03_device.jpg
-│   ├── fig04_device_back.jpg        (not used on the page)
+│   ├── fig04_device_back.jpg
 │   ├── fig05_fabrics.jpg
 │   ├── fig06_denim_progression.jpg
 │   ├── fig07_wearmaps.jpg
@@ -61,8 +63,6 @@ about 10 minutes, so without the bump returning visitors may keep seeing the old
 
 - [ ] Optionally host the **paper PDF** under `paper/` and repoint the "Paper" button
       in `index.html` (the paper is CC BY 4.0, so redistribution is allowed).
-- [ ] Add the presentation / supplementary **video**. A ready-made YouTube embed is
-      commented out in `index.html` — uncomment it and replace `VIDEO_ID`.
 - [ ] Update `og:url` and `og:image` in `index.html` if the repository name differs
       from `hybrid-visual-simulation-of-garment-wear`.
 - [ ] Link this page from the lab website and from the code repository's README.
