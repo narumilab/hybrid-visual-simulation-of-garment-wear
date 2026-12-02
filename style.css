@@ -236,20 +236,3 @@ footer {
   .authors { font-size: 0.97rem; }
   .wrap { padding: 0 18px 64px; }
 }
-
-/* ---------- dark mode ---------- */
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #ececec;
-    --muted: #9a9a9a;
-    --rule: #333;
-    --link: #79aef2;
-    --link-hover: #a8cbf7;
-    --bg: #121212;
-    --panel: #1d1d1d;
-  }
-  .links a:hover { background: #262626; border-color: #444; }
-  button.copy:hover { background: #262626; }
-  figure img { background: #fff; }
-}

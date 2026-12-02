@@ -33,7 +33,7 @@ running Jekyll over it.
 ```
 .
 ├── index.html        # the project page
-├── style.css         # styles (light + dark mode, responsive)
+├── style.css         # styles (light, responsive)
 ├── images/           # figures exported from the paper
 │   ├── fig01_teaser.jpg
 │   ├── fig02_overview.jpg
