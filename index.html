@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid Visual Simulation of Garment Wear</title>
+
+<meta name="description" content="SCF 2026 paper. A hybrid framework for the visual simulation of garment wear that combines a captured dataset of progressively abraded fabrics, physics-based cloth simulation, and neural cellular automata texture synthesis.">
+<meta name="author" content="Kaito Kikuchi, Peizhuo Li, Rin Ishiguro, I-Chao Shen, Olga Sorkine-Hornung, Koya Narumi, Takeo Igarashi">
+
+<!-- Open Graph / social preview.
+     Update og:url and og:image to the final Pages URL after the repository is published. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hybrid Visual Simulation of Garment Wear">
+<meta property="og:description" content="SCF 2026. Combining a captured worn-fabric dataset, physics-based cloth simulation, and neural cellular automata to synthesize realistic garment wear.">
+<meta property="og:url" content="https://narumilab.github.io/hybrid-visual-simulation-of-garment-wear/">
+<meta property="og:image" content="https://narumilab.github.io/hybrid-visual-simulation-of-garment-wear/images/fig01_teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Hybrid Visual Simulation of Garment Wear</h1>
+
+  <p class="authors">
+    Kaito Kikuchi<sup>1</sup>,
+    Peizhuo Li<sup>2</sup>,
+    Rin Ishiguro<sup>1</sup>,
+    I-Chao Shen<sup>3</sup>,
+    Olga Sorkine-Hornung<sup>2</sup>,
+    Koya Narumi<sup>1</sup>,
+    Takeo Igarashi<sup>3</sup>
+  </p>
+
+  <p class="affil">
+    <sup>1</sup>Keio University &nbsp;·&nbsp;
+    <sup>2</sup>ETH Zurich &nbsp;·&nbsp;
+    <sup>3</sup>The University of Tokyo
+  </p>
+
+  <p class="venue">
+    <strong>SCF 2026</strong> — The 11th ACM Symposium on Computational Fabrication
+  </p>
+  <p class="venue-sub">
+    December 6–8, 2026 &nbsp;·&nbsp; Tokyo, Japan
+  </p>
+
+  <nav class="links">
+    <!-- To host the PDF in this repository instead, add it under paper/ and
+         point this link at it (the paper is CC BY 4.0, so redistribution is allowed). -->
+    <a href="https://doi.org/10.1145/3828611.3845642">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Paper (ACM DL)
+    </a>
+    <a href="https://doi.org/10.1145/3828611.3845642">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      DOI
+    </a>
+    <a href="https://github.com/kaito0307/hybrid-visual-simulation-of-garment-wear">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.82 1.18 1.85 1.18 3.11 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+      Code &amp; Data
+    </a>
+  </nav>
+</header>
+
+<figure class="teaser">
+  <img src="images/fig01_teaser.jpg"
+       alt="Overview teaser: the abrasion capture device, the progressive wear image dataset, a simulated wear map on trousers, and the final synthesized garment.">
+  <figcaption>
+    <b>(a)</b> We developed a tailored device for automatically capturing images of worn fabric surfaces.
+    Using this device, we construct <b>(b)</b> a progressive wear image dataset of fabric, spanning wear
+    levels from 1 to 10 (blue to red). <b>(c)</b> We further estimate the spatial distribution of wear over
+    the garment surface through cloth simulation, and <b>(d)</b> synthesize the visual appearance of wear
+    using the constructed dataset.
+  </figcaption>
+</figure>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>
+    Garment wear, the physical and visual deterioration of clothing caused by repeated use, friction, and
+    environmental conditions, is an important factor in enhancing the realism of garments on human figures.
+    However, it is typically painted manually on textures, relying on artists' intuition, which limits realism
+    and consistency. To address this limitation, we propose a hybrid visual simulation framework for garment
+    wear that combines data-driven texture synthesis with physics-based cloth simulation. First, we capture
+    images of physical fabrics with different levels of abrasion by building a tailored device that
+    automatically abrades fabric samples and records the gradual change of their appearance. We construct a
+    dataset of worn fabrics that contains 12 fabrics, each with 10 wear levels. Second, we perform
+    physics-based cloth simulation to estimate the spatial distribution of friction between the human body and
+    the garment as an approximation of localized wear over time. Third, we synthesize realistic worn fabric
+    textures using neural cellular automata, taking the captured worn fabric images as appearance exemplars
+    and the simulated garment wear map as a conditioning signal. Our results resemble real-world worn garments
+    across various fabrics and wear levels, demonstrating the effectiveness of the proposed approach.
+  </p>
+</section>
+
+<!--
+  VIDEO SECTION — uncomment and fill in once the presentation / supplementary video is online.
+
+  <section id="video">
+    <h2>Video</h2>
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:4px;">
+      <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+              src="https://www.youtube.com/embed/VIDEO_ID"
+              title="Hybrid Visual Simulation of Garment Wear"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    </div>
+  </section>
+-->
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p>
+    Our framework consists of three independent contributions that can be combined into a single pipeline.
+    We capture how real fabrics change in appearance as they are abraded, we estimate <em>where</em> a garment
+    wears out by accumulating frictional work in a cloth simulation, and we synthesize the final worn texture
+    with neural cellular automata conditioned on the simulated wear map.
+  </p>
+  <figure>
+    <img src="images/fig02_overview.jpg"
+         alt="Pipeline overview combining worn fabric capture and physics-based cloth simulation to generate garment wear textures.">
+    <figcaption>
+      Our hybrid framework combines worn fabric capture and physics-based cloth simulation to generate
+      visually appealing garment wear. We synthesize textures corresponding to the simulated wear map using
+      NCA trained on the collected fabric wear images.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="capture">
+  <h2>Capturing Fabric Abrasion</h2>
+  <p>
+    To overcome the lack of reference data on worn fabrics, we built a device that abrades fabric samples in a
+    controlled, repeatable manner while photographing their surface at regular intervals. A belt conveyor
+    carrying the fabric is mounted on a compression testing machine; sandpaper attached to the compression
+    head produces continuous friction as the conveyor rotates. An optical sensor counts conveyor revolutions,
+    and a Raspberry Pi stops the conveyor and triggers the camera every ten revolutions, so that each image
+    corresponds to a known number of contact cycles.
+  </p>
+  <figure>
+    <img src="images/fig03_device.jpg"
+         alt="The abrasion capture device: full view, schematic illustration, and a close-up of the sandpaper-fabric contact point.">
+    <figcaption>
+      Our device automatically captures progressive fabric wear under controlled friction.
+      <b>(a)</b> Entire device. <b>(b)</b> Schematic illustration. <b>(c)</b> Sandpaper–fabric contact point.
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="images/fig06_denim_progression.jpg"
+         alt="Ten images of a denim surface at increasing numbers of abrasion cycles, showing progressive whitening.">
+    <figcaption>
+      Progressive worn fabric images of the Denim 7&nbsp;oz. surface, captured at 0, 100, 200, 320, 440, 680,
+      860, 1060, 1450 and 2020 revolutions. Visual change is most rapid in the early stages of abrasion, so the
+      ten wear levels are sampled non-uniformly.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="dataset">
+  <h2>Dataset</h2>
+  <p>
+    We selected fabrics by combining three materials (polyester, cotton, wool) with three structures (plain
+    weave, twill weave, knit), and collected wear images for 12 fabric types in total. All images are
+    1000&nbsp;×&nbsp;1000&nbsp;pixels, covering a physical area of 5.0&nbsp;cm&nbsp;×&nbsp;5.0&nbsp;cm, captured
+    under a constant 5&nbsp;N load with grit-120 sandpaper.
+  </p>
+  <figure>
+    <img src="images/fig05_fabrics.jpg"
+         alt="Surface photographs of the twelve fabric types in their pristine state.">
+    <figcaption>Surface images of the 12 fabric types used in the dataset before the friction experiments.</figcaption>
+  </figure>
+  <figure>
+    <img src="images/fig13_dataset_all.jpg"
+         alt="Grid showing all twelve fabric types across ten progressive wear levels.">
+    <figcaption>
+      The complete dataset: 12 fabric types across 10 progressive wear levels, from the pristine state
+      (level&nbsp;1) to the maximum wear condition (level&nbsp;10).
+    </figcaption>
+  </figure>
+</section>
+
+<section id="simulation">
+  <h2>Simulating Wear Distribution</h2>
+  <p>
+    Following Archard's wear law, the removed material volume is proportional to normal load and sliding
+    distance. Since we need the spatial distribution rather than an absolute volume, we accumulate frictional
+    work at every cloth vertex during body–garment and self-contact. We modified the collision handling stage
+    of ARCSim to record the contact normal force and tangential relative velocity, then quantize the resulting
+    per-face frictional work density into the same ten levels used by the dataset. We call this quantized field
+    the <em>wear map</em>.
+  </p>
+  <p>
+    To make the simulation faithful to the fabrics we captured, we fitted anisotropic elastic parameters to each
+    of the 12 fabric types by measuring elongation in the 0°, 45° and 90° bias directions, along with Poisson's
+    ratios and density.
+  </p>
+  <figure>
+    <img src="images/fig07_wearmaps.jpg"
+         alt="Simulated wear maps and corresponding rendered trousers for chino and corduroy fabrics.">
+    <figcaption>
+      Wear maps (left) and the corresponding simulated pants (right) for Chino and Corduroy, generated using
+      the measured material parameters. Wear distribution depends strongly on the fabric material even for an
+      identical human motion.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="synthesis">
+  <h2>Texture Synthesis</h2>
+  <p>
+    We synthesize garment textures with neural cellular automata integrated with a SIREN decoder, using the
+    captured worn fabric images as exemplars and the simulated wear map as a conditioning input. A single
+    network is trained across all ten wear levels, converging in roughly five minutes on an RTX&nbsp;2080&nbsp;Ti;
+    synthesizing a complete garment texture of about 4.8&nbsp;million pixels then takes around 30&nbsp;seconds.
+  </p>
+  <figure>
+    <img src="images/fig08_nca_pipeline.jpg"
+         alt="Diagram of the NCA texture synthesis pipeline, showing the training phase and the synthesis phase.">
+    <figcaption>
+      Pipeline of the proposed texture synthesis process using NCA. The training phase (top) simultaneously
+      optimizes the model across 10 distinct wear levels using VGG loss, while the synthesis phase (bottom)
+      generates a texture conditioned on a target garment wear map.
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="images/fig09_gaussian.jpg"
+         alt="Comparison of texture synthesis with and without Gaussian smoothing of the conditioning map.">
+    <figcaption>
+      Sharp transitions in the conditioning map exceed the spatial interpolation capacity of NCA and produce
+      visible seams <b>(a)</b>. Applying a Gaussian blur (σ&nbsp;=&nbsp;10.0) to the conditioning map
+      <b>(b)</b> yields natural, continuous transitions.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <p>
+    We simulated two representative high-load motions, jumping and running. The jumping motion produces wear
+    concentrated around the knees, whereas running spreads wear across the thighs and knees — our framework
+    generates motion-specific and material-dependent wear textures from the same pipeline.
+  </p>
+  <figure>
+    <img src="images/fig10_results_jumping.jpg"
+         alt="Synthesized garment wear textures for the jumping motion across five fabric types.">
+    <figcaption>
+      Synthesized garment wear textures for the <b>jumping</b> motion. From left to right: fabric samples with
+      physical properties, the initial state (wear level&nbsp;1), simulated wear maps, final synthesized
+      textures on 3D garments, and close-up views of the knee area.
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="images/fig11_results_running.jpg"
+         alt="Synthesized garment wear textures for the running motion across five fabric types.">
+    <figcaption>
+      Synthesized garment wear textures for the <b>running</b> motion. The column layout is identical,
+      showcasing the motion-specific wear maps, final results, and close-up views of the knee area.
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="images/fig12_fullscale.jpg"
+         alt="Full-scale texture synthesis result for a broadcloth garment under the jumping motion.">
+    <figcaption>Full-scale texture synthesis result for the Broadcloth garment under the jumping motion.</figcaption>
+  </figure>
+</section>
+
+<section id="comparison">
+  <h2>Comparison with Real Worn Garments</h2>
+  <p>
+    As a qualitative reference, we photographed three pairs of trousers worn over an extended period under
+    everyday conditions. The spatial distribution of wear in our synthesized results is broadly consistent with
+    the naturally occurring patterns in these photographs, with wear most prominent around the knees.
+  </p>
+  <figure>
+    <img src="images/fig14_real_pants.jpg"
+         alt="Photographs of three pairs of real worn trousers in denim, chino and corduroy, front and back views.">
+    <figcaption>
+      Photographs of three pairs of real worn pants (Denim, Chino, and Cotton corduroy; front and back views).
+    </figcaption>
+  </figure>
+</section>
+
+<section id="authors">
+  <h2>Authors</h2>
+  <ul class="plain">
+    <li>Kaito Kikuchi, <span class="org">Keio University</span></li>
+    <li>Peizhuo Li, <span class="org">ETH Zurich</span></li>
+    <li>Rin Ishiguro, <span class="org">Keio University</span></li>
+    <li>I-Chao Shen, <span class="org">The University of Tokyo</span></li>
+    <li>Olga Sorkine-Hornung, <span class="org">ETH Zurich</span></li>
+    <li>Koya Narumi, <span class="org">Keio University</span></li>
+    <li>Takeo Igarashi, <span class="org">The University of Tokyo</span></li>
+  </ul>
+</section>
+
+<section id="reference">
+  <h2>Reference</h2>
+  <p class="ref">
+    Kaito Kikuchi, Peizhuo Li, Rin Ishiguro, I-Chao Shen, Olga Sorkine-Hornung, Koya Narumi, and Takeo Igarashi.
+    2026. Hybrid Visual Simulation of Garment Wear. In <em>Proceedings of the 11th ACM Symposium on
+    Computational Fabrication (SCF '26), December 06–08, 2026, Tokyo, Japan.</em> ACM, New York, NY, USA,
+    14 pages. <a href="https://doi.org/10.1145/3828611.3845642">https://doi.org/10.1145/3828611.3845642</a>
+  </p>
+
+  <div class="bibtex-head">
+    <h3>BibTeX</h3>
+    <button class="copy" id="copy-bibtex" type="button">Copy</button>
+  </div>
+<pre id="bibtex">@inproceedings{kikuchi2026garmentwear,
+  author    = {Kikuchi, Kaito and Li, Peizhuo and Ishiguro, Rin and Shen, I-Chao
+               and Sorkine-Hornung, Olga and Narumi, Koya and Igarashi, Takeo},
+  title     = {Hybrid Visual Simulation of Garment Wear},
+  booktitle = {Proceedings of the 11th ACM Symposium on Computational Fabrication},
+  series    = {SCF '26},
+  year      = {2026},
+  location  = {Tokyo, Japan},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  numpages  = {14},
+  doi       = {10.1145/3828611.3845642},
+  url       = {https://doi.org/10.1145/3828611.3845642}
+}</pre>
+</section>
+
+<section id="acknowledgments">
+  <h2>Acknowledgments</h2>
+  <p>
+    This work was partially supported by JST Adopting Sustainable Partnerships for Innovative Research
+    Ecosystem (ASPIRE) Grant Number JPMJAP2401 and JST FOREST Program Grant Number JPMJFR232V.
+  </p>
+  <p>
+    The texture synthesis component of this work was made possible by Ehsan Pajouheshgar, who kindly shared
+    the source code of <em>Neural Cellular Automata: From Cells to Pixels</em>.
+  </p>
+</section>
+
+<footer>
+  <p>
+    The paper is published under a Creative Commons Attribution 4.0 International License.<br>
+    Page maintained by the <a href="https://github.com/narumilab">Narumi Lab</a>, Keio University.
+  </p>
+</footer>
+
+</div>
+
+<script>
+  document.getElementById('copy-bibtex').addEventListener('click', function () {
+    var text = document.getElementById('bibtex').innerText;
+    var btn = this;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+</script>
+
+</body>
+</html>
