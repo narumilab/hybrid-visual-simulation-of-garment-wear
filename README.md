@@ -56,7 +56,7 @@ about 10 minutes, so without the bump returning visitors may keep seeing the old
 │   ├── fig13_dataset_all.jpg
 │   └── fig14_real_pants.jpg
 ├── paper/
-│   └── HybridVisualSimulationofGarment Wear_optimized.pdf   # CC BY 4.0, linked from the Paper button
+│   └── HybridVisualSimulationofGarmentWear_SCF2026.pdf   # CC BY 4.0, linked from the Paper button
 ├── .nojekyll
 └── README.md
 ```
