@@ -54,7 +54,10 @@ h1 {
   font-size: 1.05rem;
   line-height: 1.8;
   margin: 0 0 14px;
+  text-wrap: balance;   /* even out line lengths when the list wraps */
 }
+
+.authors .author { white-space: nowrap; }   /* never break inside a name */
 
 .authors a { color: var(--text); }
 .authors a:hover { color: var(--link); }
