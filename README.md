@@ -28,6 +28,10 @@ This repository is a static site served directly by GitHub Pages.
 `.nojekyll` is included so that GitHub Pages serves every file as-is instead of
 running Jekyll over it.
 
+**Editing `style.css`?** Bump the version in `index.html`
+(`style.css?v=2` → `style.css?v=3`). GitHub Pages lets browsers cache files for
+about 10 minutes, so without the bump returning visitors may keep seeing the old styles.
+
 ## Structure
 
 ```
