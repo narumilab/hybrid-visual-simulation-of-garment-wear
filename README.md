@@ -55,14 +55,14 @@ about 10 minutes, so without the bump returning visitors may keep seeing the old
 │   ├── fig12_fullscale.jpg
 │   ├── fig13_dataset_all.jpg
 │   └── fig14_real_pants.jpg
+├── paper/
+│   └── kikuchi2026_garment_wear_scf26.pdf   # CC BY 4.0, linked from the Paper button
 ├── .nojekyll
 └── README.md
 ```
 
 ## To do after the first deployment
 
-- [ ] Optionally host the **paper PDF** under `paper/` and repoint the "Paper" button
-      in `index.html` (the paper is CC BY 4.0, so redistribution is allowed).
 - [ ] Update `og:url` and `og:image` in `index.html` if the repository name differs
       from `hybrid-visual-simulation-of-garment-wear`.
 - [ ] Link this page from the lab website and from the code repository's README.
